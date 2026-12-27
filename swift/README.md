@@ -8,7 +8,7 @@ Swift client with `async`/`await` on `URLSession`: iOS 15+, macOS 12+, tvOS 15+,
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk.git", from: "0.2.0"),
+    .package(url: "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk.git", from: "0.2.1"),
 ],
 targets: [
     .target(name: "App", dependencies: [.product(name: "HiTechCloudStatusPage", package: "hitechcloud-status-page-sdk")]),

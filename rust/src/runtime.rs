@@ -19,9 +19,9 @@ pub const ENV_KEY: &str = "HITECHCLOUD_STATUS_PAGE_KEY";
 /// Environment variable for the API secret.
 pub const ENV_SECRET: &str = "HITECHCLOUD_STATUS_PAGE_SECRET";
 /// SDK version.
-pub const VERSION: &str = "0.2.0";
+pub const VERSION: &str = "0.2.1";
 /// Default User-Agent.
-pub const USER_AGENT: &str = concat!("hitechcloud-status-page-rust/", "0.2.0");
+pub const USER_AGENT: &str = concat!("hitechcloud-status-page-rust/", "0.2.1");
 
 /// Request parameters (query string values or JSON body fields).
 pub type Params = Map<String, Value>;
