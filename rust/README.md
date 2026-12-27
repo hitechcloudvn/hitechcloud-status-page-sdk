@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Status Page. Async (Tokio + reqwest with rustl
 
 ```toml
 [dependencies]
-hitechcloud-status-page = { git = "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk" }
+hitechcloud-status-page = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
