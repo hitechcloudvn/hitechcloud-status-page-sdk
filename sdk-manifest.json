@@ -1,0 +1,121 @@
+{
+  "key": "status-page",
+  "title": "HiTechCloud Status Page",
+  "summary_en": "Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Pages are managed in the customer portal.",
+  "summary_vi": "Trang trạng thái lưu trữ sẵn: endpoint đọc công khai (JSON, huy hiệu SVG, Atom/RSS) và webhook có ký cho sự kiện sự cố/bảo trì. Quản lý trang trong cổng khách hàng.",
+  "products": [],
+  "portal": "https://portal-status.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/",
+  "base_url": "https://status-page.hitechcloud.vn",
+  "env_prefix": "HITECHCLOUD_STATUS_PAGE",
+  "auth": {
+    "type": "none"
+  },
+  "idempotency_header": null,
+  "error_format": "404 HTML page (text/html) for unknown/unpublished pages; no JSON error body.",
+  "endpoints": [
+    {
+      "id": "getStatus",
+      "group": "public",
+      "method": "GET",
+      "path": "/{slug}/status.json",
+      "summary_en": "Machine-readable page status: overall indicator, components (status, 90-day uptime), active incidents, scheduled maintenances. CORS *.",
+      "summary_vi": "Trạng thái trang dạng JSON: chỉ báo tổng, thành phần (trạng thái, uptime 90 ngày), sự cố đang mở, bảo trì sắp tới. CORS *.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getBadge",
+      "group": "public",
+      "method": "GET",
+      "path": "/{slug}/badge.svg",
+      "summary_en": "SVG status badge (image/svg+xml, CORS *).",
+      "summary_vi": "Huy hiệu trạng thái SVG (image/svg+xml, CORS *).",
+      "query": [
+        {
+          "name": "lang",
+          "required": false,
+          "type": "string",
+          "description": "vi|en (default from Accept-Language or page setting)"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getAtomFeed",
+      "group": "public",
+      "method": "GET",
+      "path": "/{slug}/feed.atom",
+      "summary_en": "Atom feed of active and recent (14 days) incidents.",
+      "summary_vi": "Nguồn Atom sự cố đang mở và gần đây (14 ngày).",
+      "query": [
+        {
+          "name": "lang",
+          "required": false,
+          "type": "string",
+          "description": "vi|en (default from Accept-Language or page setting)"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getRssFeed",
+      "group": "public",
+      "method": "GET",
+      "path": "/{slug}/feed.rss",
+      "summary_en": "RSS feed of active and recent (14 days) incidents.",
+      "summary_vi": "Nguồn RSS sự cố đang mở và gần đây (14 ngày).",
+      "query": [
+        {
+          "name": "lang",
+          "required": false,
+          "type": "string",
+          "description": "vi|en (default from Accept-Language or page setting)"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    }
+  ],
+  "webhook": {
+    "events": [
+      "incident.created",
+      "incident.updated",
+      "incident.resolved",
+      "maintenance.scheduled"
+    ],
+    "signature_header": "X-HiTechCloud-Signature",
+    "timestamp_header": null,
+    "scheme": "sha256_prefixed_body",
+    "scheme_notes": "X-HiTechCloud-Signature: sha256=<hex HMAC-SHA256(secret, raw body bytes)>. No timestamp header; payload field sent_at (unix seconds) can be used for replay checks. Secret (48 hex chars) is shown once when the webhook subscriber is added in the portal. Target must be public HTTPS.",
+    "tolerance_seconds": null,
+    "extra_headers": [
+      "X-HiTechCloud-Event",
+      "X-HiTechCloud-Delivery"
+    ],
+    "payload_shape": "{event, page:{slug,title,url}, data:{id,title,impact?,status?,body?,starts_at?,ends_at?}, sent_at (unix s)}",
+    "retry": "up to 6 attempts, backoff 1, 5, 15, 60, 180, 360 minutes; non-2xx = failure; timeout 10 s"
+  },
+  "rate_limits_en": "Responses are cached 20 s in-process; JSON is served with Cache-Control max-age=20, badge/feeds max-age=60. No published request quota.",
+  "rate_limits_vi": "Phản hồi được đệm 20 s; JSON Cache-Control max-age=20, badge/feed max-age=60. Không công bố hạn mức lượt gọi.",
+  "sandbox": false
+}

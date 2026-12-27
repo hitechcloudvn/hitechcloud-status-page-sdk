@@ -1,0 +1,105 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud Status Page SDK
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Pages are managed in the customer portal.
+
+Official SDKs for **HiTechCloud Status Page** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 4 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
+
+| | |
+|---|---|
+| API base URL | `https://status-page.hitechcloud.vn` |
+| Authentication | None (public endpoints) |
+| Portal (keys, settings) | <https://portal-status.hitechcloud.vn> |
+| Documentation | <https://developers.hitechcloud.vn/> |
+| Laravel package | [hitechcloudvn/hitechcloud-status-page-laravel](https://github.com/hitechcloudvn/hitechcloud-status-page-laravel) |
+
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_STATUS_PAGE_URL` | Base URL (default `https://status-page.hitechcloud.vn`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Public read-only; {slug} is the page slug (3-48 chars a-z0-9-). A page on an activated custom domain serves the same paths without the /{slug} prefix (base = https://<custom-domain>). Only published pages of active services respond; others return 404 HTML.
+
+## Install
+
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+
+| Language | Install |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/releases/download/v0.1.0/hitechcloud-status-page-0.1.0.tgz` |
+| Python 3.9+ | `pip install "hitechcloud-status-page @ git+https://github.com/hitechcloudvn/hitechcloud-status-page-sdk@v0.1.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-status-page-sdk/go@v0.1.0` |
+| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk"}` to `repositories`, then `composer require hitechcloud/status-page-sdk:^0.1` |
+| Java 17+ | download `hitechcloud-status-page-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-status-page:0.1.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.StatusPage.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.StatusPage` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-status-page", git: "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `hitechcloud-status-page = { git = "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk", tag = "v0.1.0" }` |
+
+## Quick start
+
+**TypeScript**
+
+```ts
+import { StatusPage } from "hitechcloud-status-page";
+
+const client = new StatusPage({  });
+```
+
+**Python**
+
+```python
+from hitechcloud_status_page import StatusPage
+
+client = StatusPage()  # reads HITECHCLOUD_STATUS_PAGE_* from the environment
+```
+
+**Go**
+
+```go
+client, err := statuspage.NewClient(statuspage.Options{}) // reads HITECHCLOUD_STATUS_PAGE_*
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+
+## Endpoints
+
+| Group | Method | Path | Description |
+|---|---|---|---|
+| `public` | GET | `/{slug}/status.json` | Machine-readable page status: overall indicator, components (status, 90-day uptime), active incidents, scheduled maintenances. CORS *. |
+| `public` | GET | `/{slug}/badge.svg` | SVG status badge (image/svg+xml, CORS *). |
+| `public` | GET | `/{slug}/feed.atom` | Atom feed of active and recent (14 days) incidents. |
+| `public` | GET | `/{slug}/feed.rss` | RSS feed of active and recent (14 days) incidents. |
+
+Call any other path with the generic `request` method of each client.
+
+## Webhooks
+
+HiTechCloud Status Page signs every delivery in `X-HiTechCloud-Signature`. Verify the **raw** request body before parsing it; every SDK exposes `verifyWebhook` / `verify_webhook` / `VerifyWebhook` and a boolean helper (constant-time comparison).
+
+Events: `incident.created`, `incident.updated`, `incident.resolved`, `maintenance.scheduled`.
+
+## Errors
+
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `404 HTML page (text/html) for unknown/unpublished pages; no JSON error body.`.
+## Limits
+
+Responses are cached 20 s in-process; JSON is served with Cache-Control max-age=20, badge/feeds max-age=60. No published request quota.
+
+## Development
+
+The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
+
+## Related
+
+[HiTechCloud User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk) · [CLI](https://github.com/hitechcloudvn/hitechcloud-cli) · [Developer docs](https://developers.hitechcloud.vn/sdk) · [Customer MCP](https://developers.hitechcloud.vn/mcp-khach-hang)
+
+## License
+
+[MIT](LICENSE)
