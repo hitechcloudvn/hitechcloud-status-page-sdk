@@ -49,10 +49,10 @@ const val ENV_KEY: String = "HITECHCLOUD_STATUS_PAGE_KEY"
 const val ENV_SECRET: String = "HITECHCLOUD_STATUS_PAGE_SECRET"
 
 /** SDK version. */
-const val VERSION: String = "0.2.0"
+const val VERSION: String = "0.2.1"
 
 /** Default User-Agent. */
-const val USER_AGENT: String = "hitechcloud-status-page-kotlin/0.2.0"
+const val USER_AGENT: String = "hitechcloud-status-page-kotlin/0.2.1"
 
 private val RETRYABLE_STATUS = setOf(429, 502, 503, 504)
 private val CODE_PATTERN = Regex("^[a-z][a-z0-9_.-]*$")

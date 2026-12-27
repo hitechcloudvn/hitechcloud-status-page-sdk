@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_STATUS_PAGE_KEY.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-status-page-kotlin:0.2.0.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-status-page-kotlin:0.2.1.
 package vn.hitechcloud.kotlin.statuspage.examples
 
 import kotlinx.coroutines.runBlocking

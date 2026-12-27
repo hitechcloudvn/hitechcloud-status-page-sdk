@@ -1,6 +1,6 @@
 # HiTechCloud Status Page — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-status-page:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-status-page:0.2.1` (Java 17+).
 
 ```java
 StatusPageClient client = ClientOptions.builder()
