@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-status-page-sdk-vi.pptx) · [PDF](hitechclo
 | --- | --- |
 | Bộ phận hỗ trợ biết sự cố qua lời khách | Webhook có ký gửi tin vào kênh chat của bạn |
 | Ứng dụng báo lỗi mà không giải thích | Ứng dụng đọc trạng thái và nói rõ cho người dùng |
-| Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
 | Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Đọc, nhúng, theo dõi

@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-status-page-sdk-en.pptx) · [PDF](hitechcloud
 | --- | --- |
 | Support learns about an incident from customers | A signed webhook opens a message in your own chat |
 | Your application shows an error without an explanation | It reads the status and tells the user what is known |
-| Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
 | A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## Read, embed, subscribe
