@@ -1,29 +1,31 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Status Page: Đọc trạng thái dịch vụ và kiểm chữ ký webhook sự cố của HiTechCloud Status Page"></p>
 
 # SDK HiTechCloud Status Page
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện cho phần công khai của HiTechCloud Status Page: trạng thái dạng JSON, huy hiệu SVG, nguồn tin Atom, RSS và webhook có ký cho sự cố, bảo trì. Dành cho lập trình viên muốn hiển thị hoặc phản ứng theo trạng thái dịch vụ. Đọc không cần khoá; trang được quản lý trong cổng.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-status-page-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-status-page-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Đọc, nhúng, theo dõi: Trạng thái JSON; Huy hiệu SVG; Atom và RSS; Webhook có ký; Cho cả máy chủ và di động; Không cần quản lý khoá"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Đăng sự cố → Gửi webhook → Kiểm chữ ký → Thông báo"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Trang trạng thái lưu trữ sẵn: endpoint đọc công khai (JSON, huy hiệu SVG, Atom/RSS) và webhook có ký cho sự kiện sự cố/bảo trì. Quản lý trang trong cổng khách hàng.
-
-Bộ SDK chính thức cho **HiTechCloud Status Page** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 4 endpoint trong 1 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://status-page.hitechcloud.vn` |
 | Xác thực | Không cần (endpoint công khai) |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://portal-status.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/> |
 | Package Laravel | [hitechcloudvn/hitechcloud-status-page-laravel](https://github.com/hitechcloudvn/hitechcloud-status-page-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_STATUS_PAGE_URL` | URL gốc (mặc định `https://status-page.hitechcloud.vn`) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
 
 ## Cài đặt
 
@@ -43,7 +45,59 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-status-page-sdk.git", from: "0.2.1")`, product `HiTechCloudStatusPage` |
 | Dart 3.3+ / Flutter | `hitechcloud_status_page: {git: {url: https://github.com/hitechcloudvn/hitechcloud-status-page-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_status_page` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { StatusPage } from "hitechcloud-status-page";
+
+const client = new StatusPage();
+```
+
+**Python**
+
+```python
+from hitechcloud_status_page import StatusPage
+
+client = StatusPage()  # đọc HITECHCLOUD_STATUS_PAGE_* từ biến môi trường
+```
+
+**Go**
+
+```go
+client, err := statuspage.NewClient(statuspage.Options{}) // đọc HITECHCLOUD_STATUS_PAGE_*
+```
+
+**Kotlin**
+
+```kotlin
+val client = StatusPage() // đọc HITECHCLOUD_STATUS_PAGE_*
+```
+
+**Swift**
+
+```swift
+let client = try StatusPage() // đọc HITECHCLOUD_STATUS_PAGE_*
+```
+
+**Dart / Flutter**
+
+```dart
+final client = StatusPage(); // đọc HITECHCLOUD_STATUS_PAGE_*
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_STATUS_PAGE_URL` | URL gốc (mặc định `https://status-page.hitechcloud.vn`) |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Đọc trạng thái là công khai. `{slug}` là tên trang (3 đến 48 ký tự a-z, 0-9 và gạch nối). Trang có tên miền riêng dùng cùng đường dẫn nhưng bỏ `/{slug}`. Chỉ trang đã xuất bản của dịch vụ đang hoạt động mới trả lời; còn lại trả trang HTML `404`.
 
 ## Danh sách endpoint
 
@@ -64,7 +118,7 @@ Sự kiện: `incident.created`, `incident.updated`, `incident.resolved`, `maint
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `404 HTML page (text/html) for unknown/unpublished pages; no JSON error body.`.
 
 ## Giới hạn
 
@@ -81,3 +135,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

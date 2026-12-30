@@ -1,31 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Status Page SDK: Read service status and verify incident webhooks of HiTechCloud Status Page"></p>
 
 # HiTechCloud Status Page SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the public side of HiTechCloud Status Page: status as JSON, an SVG badge, Atom and RSS feeds, and signed webhooks for incidents and maintenance. For developers who show or react to the status of a service. No key is needed to read; pages are managed in the portal.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-status-page-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-status-page-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Read, embed, subscribe: Status as JSON; SVG badge; Atom and RSS; Signed webhooks; Server and mobile languages; No API key to manage"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Incident is posted → Webhook is sent → Verify → Notify"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Hosted status pages: public read endpoints (JSON status, SVG badge, Atom/RSS feeds) and signed webhooks for incident and maintenance events. Pages are managed in the customer portal.
-
-Official SDKs for **HiTechCloud Status Page** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 4 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://status-page.hitechcloud.vn` |
 | Authentication | None (public endpoints) |
 | Portal (keys, settings) | <https://portal-status.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/> |
 | Laravel package | [hitechcloudvn/hitechcloud-status-page-laravel](https://github.com/hitechcloudvn/hitechcloud-status-page-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_STATUS_PAGE_URL` | Base URL (default `https://status-page.hitechcloud.vn`) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Public read-only; {slug} is the page slug (3-48 chars a-z0-9-). A page on an activated custom domain serves the same paths without the /{slug} prefix (base = https://<custom-domain>). Only published pages of active services respond; others return 404 HTML.
 
 ## Install
 
@@ -52,7 +52,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 ```ts
 import { StatusPage } from "hitechcloud-status-page";
 
-const client = new StatusPage({  });
+const client = new StatusPage();
 ```
 
 **Python**
@@ -89,6 +89,16 @@ final client = StatusPage(); // reads HITECHCLOUD_STATUS_PAGE_*
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_STATUS_PAGE_URL` | Base URL (default `https://status-page.hitechcloud.vn`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Reading is public. `{slug}` is the page name (3 to 48 characters, a-z, 0-9 and hyphen). A page with its own domain serves the same paths without `/{slug}`. Only published pages of active services answer; others return a `404` HTML page.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -109,6 +119,7 @@ Events: `incident.created`, `incident.updated`, `incident.resolved`, `maintenanc
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `404 HTML page (text/html) for unknown/unpublished pages; no JSON error body.`.
+
 ## Limits
 
 Responses are cached 20 s in-process; JSON is served with Cache-Control max-age=20, badge/feeds max-age=60. No published request quota.
@@ -124,3 +135,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
